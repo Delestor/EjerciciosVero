@@ -2,7 +2,7 @@
 
 ## Conceptos previos
 
-Antes de resolver el ejercicio, vamos a repasar dos conceptos importantes:
+Antes de resolver el ejercicio, vamos a repasar tres conceptos importantes:
 
 ### 1. Eliminar espacios innecesarios con `trim()`
 
@@ -34,7 +34,36 @@ System.out.println(id);
 // Imprime: claus-1
 ```
 
-### 2. Trabajar con funciones
+### 2. Convertir un texto a mayúsculas con `toUpperCase()`
+
+El método `toUpperCase()` devuelve un nuevo `String` con todas las letras convertidas a mayúsculas.
+
+```java
+String texto = "hola mundo";
+String textoMayusculas = texto.toUpperCase();
+
+System.out.println(textoMayusculas);
+// Imprime: HOLA MUNDO
+```
+
+También puedes usarlo directamente sobre un texto:
+
+```java
+System.out.println("claus-1".toUpperCase());
+// Imprime: CLAUS-1
+```
+
+Como ocurre con `trim()`, el `String` original no se modifica. Para conservar el resultado, debes guardarlo en una variable:
+
+```java
+String id = "claus-1";
+String idEnMayusculas = id.toUpperCase();
+
+System.out.println(idEnMayusculas);
+// Imprime: CLAUS-1
+```
+
+### 3. Trabajar con funciones
 
 Hasta ahora, probablemente has escrito todo tu código dentro del método `main`. A partir de ahora, puedes organizar partes del programa en **funciones** o **métodos**, para que el código sea más claro y reutilizable.
 
@@ -83,7 +112,7 @@ public class Ejemplo {
 
 ## Enunciado
 
-Crea un método llamado `statusLine` que reciba tres parámetros:
+Crea un método llamado `formatear_mensaje` que reciba tres parámetros:
 
 1. Un identificador de tipo `String`.
 2. Una descripción de la tarea de tipo `String`.
@@ -98,7 +127,7 @@ El método debe devolver un `String` con el siguiente formato:
 Por ejemplo, esta llamada:
 
 ```java
-statusLine("claus-1", "Sorting letters", 42)
+formatear_mensaje("claus-1", "Sorting letters", 42)
 ```
 
 Debe devolver:
@@ -116,8 +145,10 @@ Debe devolver:
 
 ### Ejemplos
 
+## Ejemplo 1:
+
 ```java
-statusLine("claus-1", "Sorting letters", 42)
+formatear_mensaje("claus-1", "Sorting letters", 42)
 ```
 
 Resultado:
@@ -126,8 +157,10 @@ Resultado:
 [CLAUS-1] Sorting letters: 42%
 ```
 
+## Ejemplo 2:
+
 ```java
-statusLine("  claus-2  ", "  Downloading resources  ", 100)
+formatear_mensaje("  claus-2  ", "  Downloading resources  ", 100)
 ```
 
 Resultado:
@@ -136,8 +169,10 @@ Resultado:
 [CLAUS-2] Downloading resources: 100%
 ```
 
+## Ejemplo 3:
+
 ```java
-statusLine("claus-3", "Uploading files", 150)
+formatear_mensaje("claus-3", "Uploading files", 150)
 ```
 
 Resultado:
@@ -146,10 +181,10 @@ Resultado:
 [CLAUS-3] Uploading files: 100%
 ```
 
-### Firma sugerida
+### Estructura básica del método **formatear_mensaje**
 
 ```java
-public static String statusLine(String id, String task, int progress) {
+public static String formatear_mensaje(String id, String task, int progress) {
     // Tu código aquí
 }
 ```
@@ -161,14 +196,14 @@ Puedes comprobar tu solución con este `main`:
 ```java
 public class Main {
 
-    public static String statusLine(String id, String task, int progress) {
+    public static String formatear_mensaje(String id, String task, int progress) {
         // Tu código aquí
     }
 
     public static void main(String[] args) {
-        System.out.println(statusLine("claus-1", "Sorting letters", 42));
-        System.out.println(statusLine("  claus-2  ", "  Downloading resources  ", 100));
-        System.out.println(statusLine("claus-3", "Uploading files", 150));
+        System.out.println(formatear_mensaje("claus-1", "Sorting letters", 42));
+        System.out.println(formatear_mensaje("  claus-2  ", "  Downloading resources  ", 100));
+        System.out.println(formatear_mensaje("claus-3", "Uploading files", 150));
     }
 }
 ```
